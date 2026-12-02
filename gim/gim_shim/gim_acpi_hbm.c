@@ -13,6 +13,20 @@
 #include "gim_debug.h"
 #include "gim_acpi_hbm.h"
 
+/* backport from newer kernel */
+#define ACPI_SRAT_TYPE_GENERIC_AFFINITY 5 /* ACPI 6.3 */
+#define ACPI_SRAT_GENERIC_AFFINITY_ENABLED     (1)      /* 00: Use affinity structure */
+#define ACPI_SRAT_DEVICE_HANDLE_SIZE    16
+struct acpi_srat_generic_affinity {
+        struct acpi_subtable_header header;
+        u8 reserved;
+        u8 device_handle_type;
+        u32 proximity_domain;
+        u8 device_handle[ACPI_SRAT_DEVICE_HANDLE_SIZE];
+        u32 flags;
+        u32 reserved1;
+};
+
 #define GIM_ACPI_MAX_MEM	64
 #define GIM_ACPI_MAX_GI		128
 
